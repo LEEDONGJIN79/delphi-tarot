@@ -3,31 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d132b" />
+  <meta name="theme-color" content="#080d21" />
   <meta name="description" content="델피타로 — 78장의 라이더-웨이트-스미스 타로 덱과 정통 5단계 셔플 의식으로 만나는 한 장·쓰리카드 온라인 타로 상담." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="델피타로" />
   <meta name="format-detection" content="telephone=no" />
 
-  <!-- 파비콘 -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="favicon.svg" />
 
-  <!-- 폰트 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="델피타로 ✦ 정통 타로 셔플과 리딩" />
-  <meta property="og:description" content="마음을 가라앉히는 명상부터 원형 셔플·컷트·방향 결정까지, 실제 타로 테이블의 의식을 그대로 담은 타로 상담소." />
+  <meta property="og:description" content="한 화면씩 깊이 몰입하는 정통 5단계 타로 셔플과 78장 라이더-웨이트 리딩." />
   <meta property="og:image" content="images/17-star.jpg" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="델피타로" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="델피타로 ✦ 정통 타로 셔플과 리딩" />
   <meta name="twitter:description" content="78장의 카드가 당신의 질문에 답합니다. 한 장 리딩과 4가지 쓰리카드 스프레드." />
@@ -45,33 +41,53 @@
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
-  <!-- ========== 1. 오프닝 인트로 ========== -->
-  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="델피타로 오프닝">
-    <canvas id="intro-canvas" class="intro-canvas" aria-hidden="true"></canvas>
+  <!-- ===== 상단 미니 앰비언트 바 (인트로 외 화면에서 표시) ===== -->
+  <header id="topbar" class="topbar hidden">
+    <button id="brand-home-btn" class="brand-mark" type="button" title="오프닝으로 돌아가기">
+      <span>✦ 델피타로</span>
+    </button>
+
+    <nav id="journey-dots" class="journey-dots" aria-label="진행 단계">
+      <span class="j-dot" data-scene="question" title="질문"></span>
+      <span class="j-dot" data-scene="count" title="장수"></span>
+      <span class="j-dot" data-scene="subtype" title="유형"></span>
+      <span class="j-dot" data-scene="ritual" title="셔플 의식"></span>
+      <span class="j-dot" data-scene="result" title="리딩 결과"></span>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="open-learn-btn" class="topbar-pill" type="button">📖 타로 학습</button>
+      <button id="open-etiquette-btn" class="topbar-pill" type="button">✧ 에티켓</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SCENE 0 : 시네마틱 오프닝 인트로
+       ========================================================= -->
+  <section id="scene-intro" class="scene scene-intro active" aria-label="델피타로 오프닝">
     <button id="intro-skip" class="intro-skip" type="button">건너뛰기 ✕</button>
 
     <div class="intro-stage">
-      <!-- 천문 오라클 링 -->
       <div class="intro-astrolabe" aria-hidden="true">
         <svg viewBox="0 0 420 420" class="astrolabe-svg">
           <circle cx="210" cy="210" r="196" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
           <circle cx="210" cy="210" r="176" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 7" opacity="0.55" />
           <circle cx="210" cy="210" r="144" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.3" />
-          <g class="astrolabe-spokes" stroke="currentColor" stroke-width="0.6" opacity="0.28">
+          <g stroke="currentColor" stroke-width="0.6" opacity="0.28">
             <line x1="210" y1="14" x2="210" y2="54" /><line x1="210" y1="366" x2="210" y2="406" />
             <line x1="14" y1="210" x2="54" y2="210" /><line x1="366" y1="210" x2="406" y2="210" />
             <line x1="71" y1="71" x2="99" y2="99" /><line x1="321" y1="321" x2="349" y2="349" />
             <line x1="349" y1="71" x2="321" y2="99" /><line x1="99" y1="321" x2="71" y2="349" />
           </g>
-          <polygon points="210,22 216,38 210,33 204,38" fill="currentColor" opacity="0.8" />
-          <polygon points="210,398 216,382 210,387 204,382" fill="currentColor" opacity="0.8" />
-          <polygon points="22,210 38,216 33,210 38,204" fill="currentColor" opacity="0.8" />
-          <polygon points="398,210 382,216 387,210 382,204" fill="currentColor" opacity="0.8" />
+          <polygon points="210,22 216,38 210,33 204,38" fill="currentColor" opacity="0.85" />
+          <polygon points="210,398 216,382 210,387 204,382" fill="currentColor" opacity="0.85" />
+          <polygon points="22,210 38,216 33,210 38,204" fill="currentColor" opacity="0.85" />
+          <polygon points="398,210 382,216 387,210 382,204" fill="currentColor" opacity="0.85" />
         </svg>
       </div>
 
-      <!-- 3장의 아르카나 실루엣 팬 -->
       <div class="intro-triad" aria-hidden="true">
         <div class="triad-card triad-left">
           <div class="triad-card-inner">
@@ -100,53 +116,26 @@
           고요히 호흡을 가다듬고 마음속 질문을 떠올려 보세요.<br />
           일흔여덟 장의 카드가 지금 당신이 서 있는 밤하늘을 비춥니다.
         </p>
-        <button id="intro-enter" class="intro-enter-btn" type="button">
-          <span>타로 테이블로 입장하기</span>
+        <button id="intro-enter" class="primary-cta" type="button">
+          타로 테이블로 입장하기
         </button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ========== 메인 화면 ========== -->
-  <main class="container">
-    <header class="hero">
-      <div class="hero-top-row">
-        <button id="replay-intro-btn" class="replay-intro-btn" type="button">✦ 오프닝 다시 보기</button>
-      </div>
-      <h1>✦ 델피타로 ✦</h1>
-      <p class="subtitle">78장의 아르카나와 정통 5단계 테이블 셔플 리딩</p>
-    </header>
+  <!-- =========================================================
+       SCENE 1 : 당신의 질문?
+       ========================================================= -->
+  <section id="scene-question" class="scene scene-centered" aria-label="질문 입력">
+    <div class="stage-inner narrow">
+      <p class="scene-chapter">제 1막 · 질문 새기기</p>
+      <h2 class="scene-title">당신의 질문은 무엇인가요?</h2>
+      <p class="scene-lead">
+        카드를 섞는 동안 마음과 머릿속에 깊이 새길 질문을 적어주세요.<br />
+        적지 않고 마음속으로만 떠올린 채 넘어가셔도 좋습니다.
+      </p>
 
-    <!-- 학습 섹션 (기존 기능 그대로 유지) -->
-    <section class="panel learn-panel">
-      <button id="learn-toggle" class="learn-toggle" type="button">
-        <span>📖 타로 학습하기 — 바보의 여정 · 숫자 · 수트 · 역방향</span>
-        <span class="learn-chevron">▾</span>
-      </button>
-      <div id="learn-body" class="learn-body hidden">
-        <div class="learn-tabs">
-          <button class="learn-tab active" data-tab="journey" type="button">바보의 여정</button>
-          <button class="learn-tab" data-tab="numbers" type="button">숫자의 의미</button>
-          <button class="learn-tab" data-tab="suits" type="button">4원소 · 수트</button>
-          <button class="learn-tab" data-tab="frames" type="button">역방향 5프레임</button>
-        </div>
-        <div id="learn-content" class="learn-content"></div>
-        <p class="learn-source">참고: <a href="https://tarothub.kr/" target="_blank" rel="noopener">tarothub.kr 타로 가이드</a></p>
-      </div>
-    </section>
-
-    <!-- ========== 2~4. 질문 & 한장/세장 & 쓰리카드 유형 선택 ========== -->
-    <section id="setup" class="panel setup-panel">
-      <!-- 2. 당신의 질문? -->
-      <div class="setup-block">
-        <div class="step-heading">
-          <span class="step-badge">1</span>
-          <div>
-            <h2>당신의 질문은 무엇인가요?</h2>
-            <p class="step-sub">셔플하는 동안 마음과 머릿속에 새길 질문을 적어보세요 (선택)</p>
-          </div>
-        </div>
-
+      <div class="question-stage-box">
         <div class="question-input-wrap">
           <input
             type="text"
@@ -168,84 +157,84 @@
         <div class="question-tip" id="question-tip"></div>
       </div>
 
-      <div class="setup-divider" aria-hidden="true"></div>
+      <div class="scene-footer">
+        <button id="q-to-count-btn" class="primary-cta" type="button">
+          다음 단계로 · 카드 장수 고르기 →
+        </button>
+      </div>
+    </div>
+  </section>
 
-      <!-- 3. 한 장, 세 장 중에 선택 -->
-      <div class="setup-block">
-        <div class="step-heading">
-          <span class="step-badge">2</span>
-          <div>
-            <h2>한 장과 세 장 중 선택하세요</h2>
-            <p class="step-sub">핵심 한 장으로 명쾌하게 보거나, 세 장으로 입체적인 흐름을 읽을 수 있습니다</p>
+  <!-- =========================================================
+       SCENE 2 : 한 장, 세 장 중에 선택
+       ========================================================= -->
+  <section id="scene-count" class="scene scene-centered" aria-label="카드 장수 선택">
+    <div class="stage-inner medium">
+      <div class="echo-question" id="echo-question-count"></div>
+      <p class="scene-chapter">제 2막 · 장수 선택</p>
+      <h2 class="scene-title">한 장과 세 장 중 선택하세요</h2>
+      <p class="scene-lead">카드를 클릭하면 바로 다음 단계로 넘어갑니다.</p>
+
+      <div class="portal-grid">
+        <button id="portal-one" class="portal-card" type="button">
+          <div class="portal-visual single" aria-hidden="true">
+            <span class="portal-glyph">✦</span>
           </div>
-        </div>
+          <span class="portal-tag">1 CARD</span>
+          <h3 class="portal-title">한 장 뽑기</h3>
+          <p class="portal-desc">지금 이 순간을 관통하는 단 하나의 핵심 메시지 또는 예 / 아니오 판정</p>
+          <span class="portal-go">선택하기 →</span>
+        </button>
 
-        <div class="count-grid" role="radiogroup" aria-label="카드 장수 선택">
-          <button id="count-one-btn" class="count-card active" type="button" data-count="1">
-            <div class="count-visual single" aria-hidden="true">
-              <span class="mini-card-glyph">✦</span>
-            </div>
-            <div class="count-text">
-              <div class="count-title-row">
-                <span class="count-title">한 장 뽑기</span>
-                <span class="count-pill">1장</span>
-              </div>
-              <p class="count-desc">지금 이 순간의 핵심 메시지 또는 예 / 아니오 해답</p>
-            </div>
-          </button>
-
-          <button id="count-three-btn" class="count-card" type="button" data-count="3">
-            <div class="count-visual triple" aria-hidden="true">
-              <span class="mini-card-glyph g1"></span>
-              <span class="mini-card-glyph g2">✦</span>
-              <span class="mini-card-glyph g3"></span>
-            </div>
-            <div class="count-text">
-              <div class="count-title-row">
-                <span class="count-title">세 장 뽑기 (쓰리카드)</span>
-                <span class="count-pill">3장</span>
-              </div>
-              <p class="count-desc">시간·내면·문제 해결·관계 중 원하는 구도로 깊이 읽기</p>
-            </div>
-          </button>
-        </div>
-
-        <!-- 한 장일 때: 오늘의 한 장 / 예·아니오 선택 -->
-        <div id="one-subtype-wrap" class="subtype-wrap">
-          <div class="subtype-header">한 장 리딩 방식</div>
-          <div id="one-spread-options" class="spread-options two-col"></div>
-        </div>
-
-        <!-- 4. 세 장일 경우: 세 장 유형 중 하나 선택 -->
-        <div id="three-subtype-wrap" class="subtype-wrap hidden">
-          <div class="step-heading compact">
-            <span class="step-badge">3</span>
-            <div>
-              <h3>세 장 유형 중 하나를 선택하세요</h3>
-              <p class="step-sub">질문의 성격에 가장 잘 맞는 쓰리카드 배열을 골라주세요</p>
-            </div>
+        <button id="portal-three" class="portal-card" type="button">
+          <div class="portal-visual triple" aria-hidden="true">
+            <span class="portal-glyph g1"></span>
+            <span class="portal-glyph g2">✦</span>
+            <span class="portal-glyph g3"></span>
           </div>
-          <div id="three-spread-options" class="spread-options two-col"></div>
-        </div>
-
-        <div id="spread-info" class="spread-info"></div>
+          <span class="portal-tag">3 CARDS</span>
+          <h3 class="portal-title">세 장 뽑기 (쓰리카드)</h3>
+          <p class="portal-desc">시간의 흐름 · 내면 · 문제 해결 · 관계의 삼각 구도를 입체적으로 읽기</p>
+          <span class="portal-go">선택하기 →</span>
+        </button>
       </div>
 
-      <button id="start-ritual-btn" class="draw-btn" type="button">
-        테이블 위에 카드를 놓고 섞기 시작 🔮
-      </button>
-    </section>
-
-    <!-- ========== 5~6. 정통 5단계 타로 셔플 의식 (시각 테이블) ========== -->
-    <section id="ritual" class="panel ritual-panel hidden" aria-live="polite">
-      <div class="ritual-topbar">
-        <button id="ritual-back-btn" class="ritual-nav-btn" type="button">← 질문 · 장수 다시 선택</button>
-        <span id="ritual-spread-badge" class="ritual-spread-badge"></span>
+      <div class="scene-footer left-only">
+        <button id="count-back-btn" class="ghost-btn" type="button">← 질문 다시 적기</button>
       </div>
+    </div>
+  </section>
 
-      <div id="ritual-question-box" class="ritual-question-box">
-        <span class="rq-label">마음속에 새길 질문</span>
-        <p id="ritual-question-text" class="rq-text"></p>
+  <!-- =========================================================
+       SCENE 3 : 세부 유형 선택 (한 장 방식 / 세 장 4유형)
+       ========================================================= -->
+  <section id="scene-subtype" class="scene scene-centered" aria-label="스프레드 유형 선택">
+    <div class="stage-inner medium">
+      <div class="echo-question" id="echo-question-subtype"></div>
+      <p id="subtype-chapter" class="scene-chapter">제 3막 · 유형 선택</p>
+      <h2 id="subtype-title" class="scene-title">세 장 유형 중 하나를 선택하세요</h2>
+      <p id="subtype-lead" class="scene-lead">질문의 성격에 가장 잘 맞는 배열을 선택하면 바로 타로 테이블로 이동합니다.</p>
+
+      <div id="subtype-grid" class="subtype-portal-grid"></div>
+
+      <div class="scene-footer left-only">
+        <button id="subtype-back-btn" class="ghost-btn" type="button">← 한 장 / 세 장 다시 고르기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 4 : 정통 5단계 타로 셔플 의식 (시각 벨벳 테이블)
+       ========================================================= -->
+  <section id="scene-ritual" class="scene scene-ritual" aria-label="5단계 타로 셔플 의식" aria-live="polite">
+    <div class="stage-inner wide">
+      <div class="ritual-header-bar">
+        <button id="ritual-back-btn" class="ghost-btn compact" type="button">← 이전 단계</button>
+        <div class="ritual-echo-wrap">
+          <span id="ritual-spread-badge" class="ritual-spread-badge"></span>
+          <span id="ritual-question-text" class="ritual-question-inline"></span>
+        </div>
+        <button id="skip-ritual-btn" class="skip-inline-btn" type="button">바로 펼치기 ⚡</button>
       </div>
 
       <!-- 5단계 진행 표시 -->
@@ -261,13 +250,11 @@
       <div id="tarot-table" class="tarot-table stage-1" tabindex="0" aria-label="타로 셔플 테이블">
         <div class="table-cloth-ring" aria-hidden="true"></div>
 
-        <!-- 1단계: 명상 호흡 후광 -->
         <div id="meditation-aura" class="meditation-aura" aria-hidden="true">
           <div class="aura-ring r1"></div>
           <div class="aura-ring r2"></div>
         </div>
 
-        <!-- 2단계: 시계(오른쪽) 방향 원형 셔플 가이드 -->
         <svg id="clockwise-guide" class="clockwise-guide" viewBox="0 0 360 260" aria-hidden="true">
           <defs>
             <marker id="cw-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
@@ -278,13 +265,11 @@
           <path d="M 285 135 A 105 76 0 0 1 75 135" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 6" marker-end="url(#cw-arrow)" />
         </svg>
 
-        <!-- 4단계: 왼손 2단 컷트 라벨 -->
         <div id="cut-guide" class="cut-guide" aria-hidden="true">
           <span class="cut-pile-tag left-pile">왼손으로 나눈 더미</span>
           <span class="cut-pile-tag right-pile">기존 더미</span>
         </div>
 
-        <!-- 5단계: 왼쪽/오른쪽 잡아당겨 세우기 시각 핸들 -->
         <div id="direction-handles" class="direction-handles">
           <button id="table-pull-left" class="pull-handle pull-left" type="button">
             <span class="pull-arrow">↶</span>
@@ -298,10 +283,8 @@
           </button>
         </div>
 
-        <!-- 실제 움직이는 카드 더미 레이어 -->
         <div id="ritual-deck-layer" class="ritual-deck-layer" aria-hidden="true"></div>
 
-        <!-- 테이블 하단 상태 & 2단계 집중도 게이지 -->
         <div class="table-hud">
           <div id="shuffle-meter-wrap" class="shuffle-meter-wrap hidden">
             <span class="meter-label">염적 집중도 · 셔플</span>
@@ -312,8 +295,8 @@
         </div>
       </div>
 
-      <!-- 단계별 상세 설명 & 조작 버튼 (사용자 지침 원문 반영) -->
-      <div class="ritual-guide-card">
+      <!-- 단계별 안내 및 조작 카드 -->
+      <div id="ritual-guide-card" class="ritual-guide-card">
         <div class="rg-header">
           <span id="rg-step-tag" class="rg-step-tag">제 1단계</span>
           <h3 id="rg-title" class="rg-title"></h3>
@@ -321,43 +304,74 @@
         <div id="rg-desc" class="rg-desc"></div>
         <div id="rg-actions" class="rg-actions"></div>
       </div>
+    </div>
+  </section>
 
-      <div class="ritual-skip-row">
-        <button id="skip-ritual-btn" class="skip-ritual-btn" type="button">
-          셔플 의식 건너뛰고 바로 카드 펼치기 ⚡
-        </button>
-      </div>
-    </section>
-
-    <!-- ========== 리딩 결과 ========== -->
-    <section id="result" class="panel hidden">
+  <!-- =========================================================
+       SCENE 5 : 리딩 결과
+       ========================================================= -->
+  <section id="scene-result" class="scene scene-result" aria-label="타로 리딩 결과">
+    <div id="result-capture-wrap" class="stage-inner wide result-panel">
       <div class="result-head">
-        <h2 id="result-title"></h2>
+        <div>
+          <p class="scene-chapter left">타로 리딩 결과</p>
+          <h2 id="result-title"></h2>
+        </div>
         <span id="result-direction-tag" class="result-direction-tag"></span>
       </div>
       <p id="result-question" class="result-question"></p>
+
       <div id="yesno-result" class="yesno-result hidden"></div>
       <div id="cards" class="cards"></div>
       <div id="summary" class="summary hidden"></div>
+
       <div class="result-actions export-hide">
         <button id="save-btn" class="save-btn" type="button">📷 이미지로 저장</button>
         <button id="reshuffle-btn" class="save-btn" type="button">🔄 다시 섞고 뽑기</button>
-        <button id="again-btn" class="again-btn" type="button">새 질문으로 시작</button>
+        <button id="again-btn" class="primary-cta compact" type="button">✦ 새로운 질문 시작</button>
       </div>
       <div class="export-watermark export-only">✦ 델피타로 ✦</div>
-    </section>
+    </div>
+  </section>
 
-    <footer class="etiquette">
-      <h4>✦ 리딩 에티켓 ✦</h4>
-      <ul>
+  <!-- =========================================================
+       모달 : 타로 학습하기 (기존 4탭 기능 100% 보존)
+       ========================================================= -->
+  <div id="learn-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="타로 학습하기">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>📖 타로 학습하기</h3>
+        <button class="modal-close" data-close-modal="learn-modal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="learn-tabs">
+        <button class="learn-tab active" data-tab="journey" type="button">바보의 여정</button>
+        <button class="learn-tab" data-tab="numbers" type="button">숫자의 의미</button>
+        <button class="learn-tab" data-tab="suits" type="button">4원소 · 수트</button>
+        <button class="learn-tab" data-tab="frames" type="button">역방향 5프레임</button>
+      </div>
+      <div id="learn-content" class="learn-content"></div>
+      <p class="learn-source">참고: <a href="https://tarothub.kr/" target="_blank" rel="noopener">tarothub.kr 타로 가이드</a></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       모달 : 리딩 에티켓
+       ========================================================= -->
+  <div id="etiquette-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="리딩 에티켓">
+    <div class="modal-sheet narrow">
+      <div class="modal-head">
+        <h3>✦ 리딩 에티켓 ✦</h3>
+        <button class="modal-close" data-close-modal="etiquette-modal" type="button" aria-label="닫기">✕</button>
+      </div>
+      <ul class="etiquette-list">
         <li>같은 질문을 반복하지 마세요. 원하는 답을 찾으려는 편향이 생기며 첫 리딩의 메시지가 흐려집니다.</li>
         <li>감정적으로 격앙된 상태에서는 리딩을 피하고 잠시 호흡을 가다듬으세요.</li>
         <li>타로는 <strong>고정된 운명</strong>이 아니라 <strong>현재 에너지의 흐름</strong>을 비추는 거울입니다. 모든 선택은 당신의 몫입니다.</li>
         <li>부정적으로 보이는 카드(죽음·탑·악마 등)도 성찰과 변화의 귀중한 안내자입니다. 두려워하지 마세요.</li>
         <li>의료·법률·재정 결정은 전문가와 상의하세요. 본 서비스는 오락·자기 성찰 목적으로 운영됩니다.</li>
       </ul>
-    </footer>
-  </main>
+    </div>
+  </div>
 
   <script src="vendor/html2canvas.min.js"></script>
   <script src="cards.js"></script>
