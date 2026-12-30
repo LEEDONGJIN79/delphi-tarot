@@ -263,35 +263,34 @@ function buildMinorArcana() {
 
 const TAROT_DECK = [...MAJOR_ARCANA, ...buildMinorArcana()];
 
-// ========== 스프레드 정의 ==========
-// tarothub.kr 표준 반영: 켈틱 크로스 포지션 수정 + 쓰리카드 변형 추가
+// ========== 스프레드 정의 (한 장 & 쓰리카드 전용) ==========
 const SPREADS = [
   {
+    id: "daily",
+    title: "✦ 오늘의 한 장 ✦",
+    subtitle: "지금 이 순간 당신에게 필요한 깊은 메시지",
+    icon: "☀",
+    count: 1,
+    positions: ["핵심 메시지"],
+    layout: "row",
+    kind: "standard",
+    category: "한 장 리딩"
+  },
+  {
     id: "yesno",
-    title: "✦ 예/아니오 ✦",
-    subtitle: "빠른 답이 필요할 때",
+    title: "✦ 예 / 아니오 ✦",
+    subtitle: "명쾌한 긍·부정 방향과 조언이 필요할 때",
     icon: "✓",
     count: 1,
     positions: ["답"],
     layout: "row",
     kind: "yesno",
-    category: "빠른 답"
-  },
-  {
-    id: "daily",
-    title: "✦ 오늘의 한 장 ✦",
-    subtitle: "지금 이 순간의 메시지",
-    icon: "☀",
-    count: 1,
-    positions: ["오늘의 메시지"],
-    layout: "row",
-    kind: "standard",
-    category: "빠른 답"
+    category: "한 장 리딩"
   },
   {
     id: "three-ppf",
-    title: "✦ 쓰리카드 · 과거/현재/미래 ✦",
-    subtitle: "시간의 흐름을 읽기",
+    title: "✦ 쓰리카드 · 과거 / 현재 / 미래 ✦",
+    subtitle: "시간의 흐름과 앞으로의 방향 읽기",
     icon: "◆",
     count: 3,
     positions: ["과거", "현재", "미래"],
@@ -301,9 +300,9 @@ const SPREADS = [
   },
   {
     id: "three-mbs",
-    title: "✦ 쓰리카드 · 마음/몸/영혼 ✦",
-    subtitle: "지금의 나를 입체적으로",
-    icon: "◆",
+    title: "✦ 쓰리카드 · 마음 / 몸 / 영혼 ✦",
+    subtitle: "지금의 나를 입체적으로 들여다보기",
+    icon: "❖",
     count: 3,
     positions: ["마음", "몸", "영혼"],
     layout: "row",
@@ -312,9 +311,9 @@ const SPREADS = [
   },
   {
     id: "three-sca",
-    title: "✦ 쓰리카드 · 상황/도전/조언 ✦",
-    subtitle: "당면 과제에 대한 안내",
-    icon: "◆",
+    title: "✦ 쓰리카드 · 상황 / 도전 / 조언 ✦",
+    subtitle: "당면한 문제의 핵심과 해결의 실마리",
+    icon: "◈",
     count: 3,
     positions: ["상황", "도전", "조언"],
     layout: "row",
@@ -323,69 +322,14 @@ const SPREADS = [
   },
   {
     id: "three-nor",
-    title: "✦ 쓰리카드 · 나/상대/관계 ✦",
-    subtitle: "관계의 삼각 구도",
-    icon: "◆",
+    title: "✦ 쓰리카드 · 나 / 상대 / 관계 ✦",
+    subtitle: "두 사람의 마음과 관계의 흐름",
+    icon: "♥",
     count: 3,
     positions: ["나", "상대", "관계"],
     layout: "row",
     kind: "standard",
     category: "쓰리카드"
-  },
-  {
-    id: "five",
-    title: "✦ 파이브 카드 ✦",
-    subtitle: "십자 모양 · 의식과 무의식",
-    icon: "✦",
-    count: 5,
-    positions: ["과거", "현재", "미래", "의식적 인지", "무의식적 영향"],
-    layout: "row",
-    kind: "standard",
-    category: "중급"
-  },
-  {
-    id: "relationship",
-    title: "✦ 관계 스프레드 ✦",
-    subtitle: "두 사람 사이의 흐름",
-    icon: "♥",
-    count: 5,
-    positions: ["나의 현재", "상대의 현재", "관계의 기반", "관계의 역학", "관계의 방향"],
-    layout: "row",
-    kind: "standard",
-    category: "중급"
-  },
-  {
-    id: "horseshoe",
-    title: "✦ 말발굽 스프레드 ✦",
-    subtitle: "상황을 7각도로 분석",
-    icon: "∪",
-    count: 7,
-    positions: ["과거", "현재", "가까운 미래", "최선의 접근법", "주변 환경의 영향", "장애물", "최종 결과"],
-    layout: "row",
-    kind: "standard",
-    category: "중급"
-  },
-  {
-    id: "celtic",
-    title: "✦ 켈틱 크로스 ✦",
-    subtitle: "가장 종합적인 10장 리딩",
-    icon: "✚",
-    count: 10,
-    positions: [
-      "현재 상황의 핵심",   // 1
-      "가로지르는 도전",    // 2
-      "의식적 목표",        // 3
-      "무의식적 기반",      // 4
-      "가까운 과거",        // 5
-      "가까운 미래",        // 6
-      "자신의 태도",        // 7
-      "주변 환경",          // 8
-      "희망과 두려움",      // 9
-      "최종 결과"           // 10
-    ],
-    layout: "celtic",
-    kind: "standard",
-    category: "고급"
   }
 ];
 
