@@ -270,17 +270,10 @@
           <span class="cut-pile-tag right-pile">기존 더미</span>
         </div>
 
-        <div id="direction-handles" class="direction-handles">
-          <button id="table-pull-left" class="pull-handle pull-left" type="button">
-            <span class="pull-arrow">↶</span>
-            <span class="pull-title">왼쪽 잡고 세우기</span>
-            <span class="pull-sub">상대방을 점칠 때</span>
-          </button>
-          <button id="table-pull-right" class="pull-handle pull-right" type="button">
-            <span class="pull-arrow">↷</span>
-            <span class="pull-title">오른쪽 당겨 세우기</span>
-            <span class="pull-sub">혼자 점칠 때</span>
-          </button>
+        <!-- 카드가 섞이는 동안 표시되는 질문 집중 멘트 오버레이 -->
+        <div id="focus-overlay" class="focus-overlay hidden" aria-live="polite">
+          <span id="focus-mantra" class="focus-mantra">카드가 섞이는 동안 당신의 질문에 집중하세요</span>
+          <span id="focus-question-glow" class="focus-question-glow"></span>
         </div>
 
         <div id="ritual-deck-layer" class="ritual-deck-layer" aria-hidden="true"></div>
