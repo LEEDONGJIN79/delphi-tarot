@@ -47,25 +47,20 @@ const subtypeLead = document.getElementById("subtype-lead");
 const subtypeGrid = document.getElementById("subtype-grid");
 const subtypeBackBtn = document.getElementById("subtype-back-btn");
 
-// 셔플 의식 씬
+// 셔플 시네마 씬 DOM
 const ritualBackBtn = document.getElementById("ritual-back-btn");
 const ritualSpreadBadge = document.getElementById("ritual-spread-badge");
-const ritualQuestionText = document.getElementById("ritual-question-text");
-const ritualStepper = document.getElementById("ritual-stepper");
+const miniDirSolo = document.getElementById("mini-dir-solo");
+const miniDirOther = document.getElementById("mini-dir-other");
 const tarotTable = document.getElementById("tarot-table");
 const ritualDeckLayer = document.getElementById("ritual-deck-layer");
-const tableCaption = document.getElementById("table-caption");
-const shuffleMeterWrap = document.getElementById("shuffle-meter-wrap");
-const shuffleMeterFill = document.getElementById("shuffle-meter-fill");
-const shuffleMeterPct = document.getElementById("shuffle-meter-pct");
-const focusOverlay = document.getElementById("focus-overlay");
-const focusMantra = document.getElementById("focus-mantra");
-const focusQuestionGlow = document.getElementById("focus-question-glow");
-const ritualGuideCard = document.getElementById("ritual-guide-card");
-const rgStepTag = document.getElementById("rg-step-tag");
-const rgTitle = document.getElementById("rg-title");
-const rgDesc = document.getElementById("rg-desc");
-const rgActions = document.getElementById("rg-actions");
+const cinemaFocus = document.getElementById("cinema-focus");
+const cinemaFocusQuestion = document.getElementById("cinema-focus-question");
+const cinemaFocusSub = document.getElementById("cinema-focus-sub");
+const revealOverlay = document.getElementById("reveal-overlay");
+const revealCardsBtn = document.getElementById("reveal-cards-btn");
+const replayShuffleBtn = document.getElementById("replay-shuffle-btn");
+const cinemaProgressBar = document.getElementById("cinema-progress-bar");
 const skipRitualBtn = document.getElementById("skip-ritual-btn");
 
 // 결과 씬
@@ -416,8 +411,8 @@ function poseVerticalStack() {
 
 function getTableRadii() {
   const rect = tarotTable.getBoundingClientRect();
-  const rx = Math.min(165, Math.max(88, rect.width * 0.31));
-  const ry = Math.min(92, Math.max(54, rect.height * 0.27));
+  const rx = Math.min(230, Math.max(96, rect.width * 0.34));
+  const ry = Math.min(155, Math.max(76, rect.height * 0.31));
   return { rx, ry };
 }
 
@@ -431,7 +426,7 @@ function poseScatterFrame(deltaAngle = 0, instant = false) {
     vc.spin += ((deltaAngle * 180) / Math.PI) * (i % 2 === 0 ? 1.35 : -0.95);
     const rFactor = vc.ring;
     const x = Math.cos(vc.angle) * (rx * rFactor + vc.jitterR);
-    const y = Math.sin(vc.angle) * (ry * rFactor + vc.jitterR * 0.5);
+    const y = Math.sin(vc.angle) * (ry * rFactor + vc.jitterR * 0.55);
     setCardTransform(vc, x, y, vc.spin, 0.96);
   });
 }
@@ -445,10 +440,10 @@ function poseSidewaysGather(onComplete) {
     scheduleRitual(() => {
       const stackOffset = -i * 0.42;
       setCardTransform(vc, stackOffset * 0.4, stackOffset, sidewaysDeg, 1);
-    }, i * 24);
+    }, i * 20);
   });
 
-  const totalTime = VISUAL_CARD_COUNT * 24 + 1450;
+  const totalTime = VISUAL_CARD_COUNT * 20 + 1250;
   scheduleRitual(() => {
     visualCards.forEach((vc) => vc.el.classList.remove("slow-gather"));
     if (onComplete) onComplete();
@@ -459,10 +454,7 @@ function animateLeftHandCut(onComplete) {
   cutWorkingDeck();
   const half = Math.floor(VISUAL_CARD_COUNT / 2);
   const { rx } = getTableRadii();
-  const splitX = Math.min(86, rx * 0.62);
-
-  tarotTable.classList.add("cutting");
-  tableCaption.textContent = "왼손으로 덱의 윗부분을 들어 왼쪽에 나누어 놓습니다…";
+  const splitX = Math.min(96, rx * 0.55);
 
   visualCards.forEach((vc, i) => {
     const deg = vc.sidewaysDeg || 90;
@@ -470,38 +462,30 @@ function animateLeftHandCut(onComplete) {
       const pileIdx = i - half;
       setCardTransform(vc, -splitX, -pileIdx * 0.5, deg, 1);
     } else {
-      setCardTransform(vc, splitX * 0.68, -i * 0.5, deg, 1);
+      setCardTransform(vc, splitX * 0.72, -i * 0.5, deg, 1);
     }
   });
 
   scheduleRitual(() => {
-    tableCaption.textContent = "나누었던 두 더미를 다시 하나로 차분히 쌓아 올립니다…";
     visualCards.forEach((vc, i) => {
       const deg = vc.sidewaysDeg || 90;
       const newOrder = i < half ? i + (VISUAL_CARD_COUNT - half) : i - half;
       vc.el.style.zIndex = String(newOrder + 1);
       setCardTransform(vc, -newOrder * 0.2, -newOrder * 0.44, deg, 1);
     });
-  }, 1050);
+  }, 850);
 
   scheduleRitual(() => {
-    tarotTable.classList.remove("cutting");
-    tableCaption.textContent = "2단 컷트 후 다시 하나의 덱으로 쌓았습니다";
     if (onComplete) onComplete();
-  }, 2050);
+  }, 1700);
 }
 
-function animateStandDeckAndDeal(pullSide) {
+function animateStandDeckAndReadyReveal(pullSide) {
   const deltaDeg = pullSide === "right" ? 90 : -90;
   readingModeLabel =
     pullSide === "right"
       ? "혼자 점치기 · 오른쪽 당겨 세움"
       : "상대방 점치기 · 왼쪽 당겨 세움";
-
-  tableCaption.textContent =
-    pullSide === "right"
-      ? "카드의 오른쪽을 잡아당기듯 세워 정·역위치 방향을 확정합니다…"
-      : "카드의 왼쪽을 잡고 잡아당기듯 세워 정·역위치 방향을 확정합니다…";
 
   visualCards.forEach((vc, i) => {
     const baseDeg = vc.sidewaysDeg || 90;
@@ -513,22 +497,28 @@ function animateStandDeckAndDeal(pullSide) {
   const spread = SPREADS.find((s) => s.id === selectedSpreadId);
   const count = spread ? spread.count : 1;
 
+  // 세워진 덱에서 1장 또는 3장을 중앙으로 펼친 뒤, 큰 "카드 보기" 버튼 표시
   scheduleRitual(() => {
-    tableCaption.textContent = `세워진 덱에서 ${count}장의 카드를 테이블 위에 펼칩니다…`;
     const topCards = visualCards.slice(-count).reverse();
-    const spacing = count === 1 ? 0 : Math.min(96, tarotTable.clientWidth * 0.26);
+    const spacing = count === 1 ? 0 : Math.min(118, tarotTable.clientWidth * 0.25);
     topCards.forEach((vc, idx) => {
       const targetX = count === 1 ? 0 : (idx - 1) * spacing;
       vc.el.style.zIndex = String(100 + idx);
-      setCardTransform(vc, targetX, 8, vc.finalDeg || 0, 1.12);
+      setCardTransform(vc, targetX, 0, vc.finalDeg || 0, 1.15);
     });
-  }, 850);
+    setCinemaProgress(100);
+  }, 700);
 
   scheduleRitual(() => {
     ritualRunning = false;
-    focusOverlay.classList.add("hidden");
-    finalizeReadingFromDeck(pullSide);
-  }, 1800);
+    cinemaFocus.classList.add("fade-out");
+    revealOverlay.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        revealOverlay.classList.add("show");
+      });
+    });
+  }, 1350);
 }
 
 function finalizeReadingFromDeck(pullSide) {
@@ -548,10 +538,10 @@ function finalizeReadingFromDeck(pullSide) {
   showReadingResult(drawn, spread);
 }
 
-function updateShuffleMeter(val) {
-  shuffleProgress = Math.min(100, Math.max(0, val));
-  shuffleMeterFill.style.width = `${shuffleProgress}%`;
-  shuffleMeterPct.textContent = `${Math.round(shuffleProgress)}%`;
+function setCinemaProgress(pct) {
+  if (cinemaProgressBar) {
+    cinemaProgressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }
 }
 
 function stopSwirlLoops() {
@@ -567,19 +557,17 @@ function runAutoClockwiseSwirl(duration, onComplete) {
   const start = performance.now();
   let lastMix = start;
 
-  tableCaption.textContent = "양손으로 오른쪽(시계 방향) 원을 그리며 골고루 섞고 있습니다…";
-
   function frame(now) {
     if (!ritualRunning || ritualStep !== 2) {
       swirlRafId = null;
       return;
     }
     const t = Math.min(1, (now - start) / duration);
-    const speed = 0.056 * (1 - 0.3 * t);
+    const speed = 0.058 * (1 - 0.28 * t);
     poseScatterFrame(speed, true);
-    updateShuffleMeter(t * 100);
+    setCinemaProgress(14 + t * 44);
 
-    if (now - lastMix > 650) {
+    if (now - lastMix > 600) {
       mixWorkingDeck();
       lastMix = now;
     }
@@ -589,220 +577,100 @@ function runAutoClockwiseSwirl(duration, onComplete) {
     } else {
       swirlRafId = null;
       visualCards.forEach((vc) => vc.el.classList.remove("swirling"));
-      updateShuffleMeter(100);
       if (onComplete) onComplete();
     }
   }
   swirlRafId = requestAnimationFrame(frame);
 }
 
-function setFocusBanner(mantraText) {
-  const q = questionInput.value.trim();
-  focusMantra.textContent = mantraText;
-  focusQuestionGlow.textContent = q
-    ? `"${q}"`
-    : "마음속으로 떠올린 당신의 질문에 조용히 집중하세요";
-  focusOverlay.classList.remove("hidden");
-}
-
-function triggerGuideCardSwap() {
-  ritualGuideCard.classList.remove("step-swap");
-  void ritualGuideCard.offsetWidth;
-  ritualGuideCard.classList.add("step-swap");
-}
-
-function updateStepperUI(step) {
-  ritualStepper.querySelectorAll(".r-step").forEach((li) => {
-    const s = Number(li.dataset.step);
-    li.classList.toggle("done", s < step);
-    li.classList.toggle("active", s === step);
-  });
-  tarotTable.className = `tarot-table stage-${step}`;
-}
-
-function renderAutoProgressStatus(text) {
-  rgActions.innerHTML = `
-    <div class="auto-progress-bar">
-      <span class="auto-spinner" aria-hidden="true"></span>
-      <span>${text}</span>
-    </div>
-  `;
-}
-
-// 초기 대기 화면 (클릭 한 번으로 1~5단계 전체 자동 실행)
-function renderRitualReadyState() {
-  stopSwirlLoops();
-  ritualRunning = false;
-  ritualStep = 1;
-  updateStepperUI(1);
-  triggerGuideCardSwap();
-  shuffleMeterWrap.classList.add("hidden");
-  focusOverlay.classList.add("hidden");
-
-  poseVerticalStack();
-  tableCaption.textContent = "카드를 모두 뒤집어 테이블 중앙에 모았습니다";
-
-  rgStepTag.textContent = "정통 5단계 자동 셔플";
-  rgTitle.textContent = "버튼을 한 번 누르면 5단계 셔플 의식이 자동으로 진행됩니다";
-  rgDesc.innerHTML = `
-    <p>카드를 모두 뒤집은 채 하나로 모아서 테이블 위에 놓았습니다. <strong>기분을 가라앉히고 명상</strong>하며 당신의 질문에 집중할 준비를 해보세요.</p>
-    <p class="rg-note">시작을 누르면 <strong>명상 → 오른쪽 원형 셔플 → 가로로 모으기 → 왼손 2단 컷트 → 방향 결정</strong>까지 한 번에 부드럽게 흘러갑니다.</p>
-  `;
-
-  rgActions.innerHTML = `
-    <div class="direction-toggle" style="width:100%" role="radiogroup" aria-label="점치는 대상 선택">
-      <button type="button" id="dir-solo" class="dir-opt ${selectedPullSide === "right" ? "active" : ""}">
-        <strong>혼자 점칠 때 ↷</strong>
-        <span>카드의 오른쪽을 잡아당겨 세우기</span>
-      </button>
-      <button type="button" id="dir-other" class="dir-opt ${selectedPullSide === "left" ? "active" : ""}">
-        <strong>상대방을 점칠 때 ↶</strong>
-        <span>카드의 왼쪽을 잡고 세우기</span>
-      </button>
-    </div>
-    <button id="rg-start-auto" class="rg-btn primary" type="button">
-      ✦ 카드 섞기 시작하기
-    </button>
-  `;
-
-  const soloBtn = document.getElementById("dir-solo");
-  const otherBtn = document.getElementById("dir-other");
-  soloBtn.addEventListener("click", () => {
-    selectedPullSide = "right";
-    soloBtn.classList.add("active");
-    otherBtn.classList.remove("active");
-  });
-  otherBtn.addEventListener("click", () => {
-    selectedPullSide = "left";
-    otherBtn.classList.add("active");
-    soloBtn.classList.remove("active");
-  });
-
-  document.getElementById("rg-start-auto").addEventListener("click", runFullAutoRitual);
-}
-
-// 클릭 한 번으로 1단계 → 2단계 → 3단계 → 4단계 → 5단계 → 결과까지 자동 진행!
-function runFullAutoRitual() {
-  if (ritualRunning) return;
+// 설명 박스 없이 5단계 시각 셔플 영상 자동 재생 -> 끝나면 중앙에 큰 "카드 보기" 버튼
+function runCinemaShuffleMovie() {
   stopSwirlLoops();
   ritualRunning = true;
 
-  // [1단계] 명상과 안치 (1.6초)
+  const q = questionInput.value.trim();
+  cinemaFocusQuestion.textContent = q ? `"${q}"` : "";
+  cinemaFocusSub.textContent = "잠시 호흡을 가다듬고 마음속 질문에 집중하세요…";
+  cinemaFocus.classList.remove("fade-out");
+  revealOverlay.classList.remove("show");
+  revealOverlay.classList.add("hidden");
+  setCinemaProgress(5);
+
+  initWorkingDeck();
+  buildVisualCards();
+
+  // 1) 안치 · 명상 (1.1초)
   ritualStep = 1;
-  updateStepperUI(1);
-  triggerGuideCardSwap();
-  shuffleMeterWrap.classList.add("hidden");
-  setFocusBanner("잠시 숨을 고르고, 당신의 질문에 조용히 집중하세요");
-  tableCaption.textContent = "기분을 가라앉히고 마음속 질문에 깊이 집중합니다…";
-  rgStepTag.textContent = "제 1단계 · 명상과 안치";
-  rgTitle.textContent = "카드를 모두 뒤집은 채 하나로 모아서 테이블 위에 놓는다";
-  rgDesc.innerHTML = `
-    <p>카드를 모두 뒤집은 채 하나로 모아서 테이블 위에 놓습니다.</p>
-    <p class="rg-note">(이 때, <strong>기분을 가라앉히고 명상</strong>하면 직감력이 보다 높아집니다.)</p>
-  `;
-  renderAutoProgressStatus("1/5 · 마음을 가라앉히며 질문에 집중하는 중…");
+  tarotTable.className = "tarot-table cinema-table stage-1";
+  poseVerticalStack();
 
   scheduleRitual(() => {
-    // [2단계] 양손 시계(오른쪽) 방향 원형 셔플 (3.1초)
+    // 2) 양손 오른쪽(시계 방향) 원형 셔플 (2.9초)
     ritualStep = 2;
-    updateStepperUI(2);
-    triggerGuideCardSwap();
-    shuffleProgress = 0;
-    updateShuffleMeter(0);
-    shuffleMeterWrap.classList.remove("hidden");
+    tarotTable.className = "tarot-table cinema-table stage-2";
+    cinemaFocusSub.textContent = "질문의 주제를 마음과 머릿속에 깊이 새겨 놓으세요…";
     poseScatterFrame(0.15, false);
 
-    setFocusBanner("카드가 섞이는 동안 당신의 질문에 온전히 집중하세요");
-    rgStepTag.textContent = "제 2단계 · 원형 셔플";
-    rgTitle.textContent = "양손으로 오른쪽 원을 그리며 카드를 섞는다";
-    rgDesc.innerHTML = `
-      <p>카드를 테이블 위에 덮어 놓은 채 <strong>양손으로 오른쪽(시계) 방향 원을 그리듯</strong> 골고루 섞습니다.</p>
-      <p>셔플하는 동안 <strong>질문의 주제를 마음과 머릿속에 새겨 놓으세요.</strong> 카드의 적중률은 지금 여러분의 <strong>염적 집중력</strong>에 달려 있습니다.</p>
-    `;
-    renderAutoProgressStatus("2/5 · 질문에 집중하세요 — 카드가 고르게 섞이고 있습니다…");
-
     scheduleRitual(() => {
-      runAutoClockwiseSwirl(3000, () => {
-        // [3단계] 서두르지 말고 천천히 옆으로 눕혀 하나로 뭉치기 (~2.2초)
+      runAutoClockwiseSwirl(2800, () => {
+        // 3) 서두르지 말고 천천히 옆으로 눕혀 하나로 뭉치기 (~1.8초)
         ritualStep = 3;
-        updateStepperUI(3);
-        triggerGuideCardSwap();
-        shuffleMeterWrap.classList.add("hidden");
-
-        setFocusBanner("질문에 마음을 머문 채, 카드를 천천히 하나로 모읍니다");
-        tableCaption.textContent = "흩어진 카드를 옆으로 눕혀 천천히 하나로 모으고 있습니다…";
-        rgStepTag.textContent = "제 3단계 · 가로로 모으기";
-        rgTitle.textContent = "옆으로 눕혀서 하나로 뭉쳐 놓는다";
-        rgDesc.innerHTML = `
-          <p>충분히 셔플한 후 카드를 <strong>옆으로 눕혀서(가로 방향)</strong> 하나로 뭉칩니다.</p>
-          <p class="rg-note">펼쳐져 있는 카드들을 하나로 뭉치는 일은 익숙하지 않으면 시간이 걸릴 수 있습니다. <strong>서두르지 말고, 천천히..</strong></p>
-        `;
-        renderAutoProgressStatus("3/5 · 서두르지 않고 천천히 가로로 뭉치는 중…");
+        tarotTable.className = "tarot-table cinema-table stage-3";
+        cinemaFocusSub.textContent = "서두르지 말고 천천히, 질문에 마음을 모아주세요…";
+        setCinemaProgress(72);
 
         poseSidewaysGather(() => {
-          // [4단계] 왼손으로 2단 컷트 후 다시 쌓기 (~2.1초)
+          // 4) 왼손으로 2단 컷트 후 다시 쌓기 (~1.7초)
           ritualStep = 4;
-          updateStepperUI(4);
-          triggerGuideCardSwap();
-
-          setFocusBanner("질문에서 마음을 떼지 마세요 · 왼손으로 2단 컷트합니다");
-          rgStepTag.textContent = "제 4단계 · 컷트하기";
-          rgTitle.textContent = "왼손으로 2개로 나누어(컷트) 다시 쌓는다";
-          rgDesc.innerHTML = `
-            <p><strong>왼손으로 2개로 나누어(컷트)</strong> 놓은 뒤, 다시금 하나로 쌓아 놓습니다.</p>
-            <p class="rg-note">(당신이 친구나 누군가를 점쳐 줄 때에도 상대에게 똑같이 2개로 컷트하게 합니다.)</p>
-          `;
-          renderAutoProgressStatus("4/5 · 왼손으로 2개로 나누어 컷트하고 다시 쌓는 중…");
+          tarotTable.className = "tarot-table cinema-table stage-4";
+          cinemaFocusSub.textContent = "카드의 결이 당신의 질문에 맞추어 정렬되고 있습니다…";
+          setCinemaProgress(86);
 
           animateLeftHandCut(() => {
-            // [5단계] 방향 결정 후 카드 펼치기 (~1.8초)
+            // 5) 방향 세우기 & 카드 펼치기 -> 중앙 대형 "카드 보기" 버튼 표시
             ritualStep = 5;
-            updateStepperUI(5);
-            triggerGuideCardSwap();
-
-            const isSolo = selectedPullSide === "right";
-            setFocusBanner(
-              isSolo
-                ? "오른쪽을 잡아당겨 세워 정·역위치를 확정합니다 · 곧 카드가 열립니다"
-                : "왼쪽을 잡고 세워 정·역위치를 확정합니다 · 곧 카드가 열립니다"
-            );
-            rgStepTag.textContent = "제 5단계 · 방향 결정";
-            rgTitle.textContent = "카드의 방향(정위치와 역위치)을 결정한다";
-            rgDesc.innerHTML = `
-              <p>컷트가 끝나면 정위치와 역위치의 방향을 정합니다.</p>
-              <p>${
-                isSolo
-                  ? "<strong>혼자 점칠 때</strong>의 방식대로 가로로 놓인 카드의 <strong>오른쪽을 잡아당기듯이</strong> 세워줍니다."
-                  : "<strong>상대방을 점칠 때</strong>의 방식대로 가로로 놓인 카드의 <strong>왼쪽을 잡고 잡아당기듯이</strong> 세워줍니다."
-              }</p>
-            `;
-            renderAutoProgressStatus("5/5 · 카드의 방향을 세워 당신의 카드를 펼칩니다…");
-
-            animateStandDeckAndDeal(selectedPullSide);
+            tarotTable.className = "tarot-table cinema-table stage-5";
+            cinemaFocusSub.textContent = "곧 당신을 위한 카드가 준비됩니다…";
+            setCinemaProgress(95);
+            animateStandDeckAndReadyReveal(selectedPullSide);
           });
         });
       });
-    }, 260);
-  }, 1550);
+    }, 220);
+  }, 1050);
 }
 
 function startRitual() {
   const spread = SPREADS.find((s) => s.id === selectedSpreadId);
   if (!spread) return;
 
-  const q = questionInput.value.trim();
   ritualSpreadBadge.textContent = `${spread.title.replace(/✦\s*|\s*✦/g, "")} · ${spread.count}장`;
-  ritualQuestionText.textContent = q ? `"${q}"` : "마음속 질문에 집중하며 카드를 섞어보세요";
-
-  initWorkingDeck();
-  buildVisualCards();
 
   showScene("ritual", {
     onShown: () => {
-      renderRitualReadyState();
+      runCinemaShuffleMovie();
     }
   });
 }
+
+miniDirSolo.addEventListener("click", () => {
+  selectedPullSide = "right";
+  miniDirSolo.classList.add("active");
+  miniDirOther.classList.remove("active");
+});
+miniDirOther.addEventListener("click", () => {
+  selectedPullSide = "left";
+  miniDirOther.classList.add("active");
+  miniDirSolo.classList.remove("active");
+});
+
+revealCardsBtn.addEventListener("click", () => {
+  finalizeReadingFromDeck(selectedPullSide);
+});
+
+replayShuffleBtn.addEventListener("click", () => {
+  runCinemaShuffleMovie();
+});
 
 ritualBackBtn.addEventListener("click", () => {
   renderSubtypeScene(selectedCount);
@@ -812,7 +680,6 @@ ritualBackBtn.addEventListener("click", () => {
 skipRitualBtn.addEventListener("click", () => {
   stopSwirlLoops();
   ritualRunning = false;
-  focusOverlay.classList.add("hidden");
   initWorkingDeck();
   mixWorkingDeck();
   cutWorkingDeck();

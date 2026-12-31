@@ -941,21 +941,186 @@ body.modal-open {
   background: rgba(0, 0, 0, 0.12);
 }
 
-/* 벨벳 타로 테이블 */
-.tarot-table {
+.mini-dir-switch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(5, 8, 22, 0.55);
+  border: 1px solid rgba(231, 199, 122, 0.28);
+}
+.mini-dir-btn {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.mini-dir-btn.active {
+  background: var(--gold);
+  color: var(--btn-ink);
+  font-weight: 700;
+}
+
+/* 풀사이즈 시네마 벨벳 테이블 */
+.tarot-table.cinema-table {
   position: relative;
   width: 100%;
-  height: clamp(270px, 40dvh, 360px);
-  border-radius: 22px;
+  height: clamp(460px, 74dvh, 640px);
+  border-radius: 24px;
   background:
-    radial-gradient(ellipse at 50% 46%, var(--table-cloth-inner) 0%, var(--table-cloth-outer) 78%);
-  border: 2px solid rgba(231, 199, 122, 0.4);
+    radial-gradient(ellipse at 50% 50%, var(--table-cloth-inner) 0%, var(--table-cloth-outer) 80%);
+  border: 2px solid rgba(231, 199, 122, 0.42);
   box-shadow:
-    inset 0 0 70px rgba(0, 0, 0, 0.72),
-    0 20px 50px rgba(0, 0, 0, 0.5);
+    inset 0 0 90px rgba(0, 0, 0, 0.78),
+    0 24px 64px rgba(0, 0, 0, 0.55);
   overflow: hidden;
   user-select: none;
-  touch-action: none;
+}
+
+/* 섞이는 영상 위로 떠오르는 질문 집중 문구 */
+.cinema-focus {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  text-align: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(4, 7, 20, 0.62) 0%, rgba(4, 7, 20, 0.18) 52%, transparent 80%);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.cinema-focus.fade-out {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.cinema-focus-main {
+  font-size: clamp(22px, 3.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: #fff6df;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.92), 0 0 26px rgba(231, 199, 122, 0.45);
+  margin-bottom: 14px;
+  animation: mantraBreathe 3.8s ease-in-out infinite;
+}
+@keyframes mantraBreathe {
+  0%, 100% { opacity: 0.88; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+.cinema-focus-question {
+  max-width: 540px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(5, 8, 22, 0.68);
+  border: 1px solid rgba(231, 199, 122, 0.45);
+  color: var(--gold);
+  font-size: clamp(14px, 2vw, 17px);
+  font-style: italic;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+  margin-bottom: 14px;
+}
+.cinema-focus-question:empty { display: none; }
+.cinema-focus-sub {
+  font-size: 13.5px;
+  color: var(--text);
+  opacity: 0.86;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  transition: opacity 0.35s ease;
+}
+
+/* 다 섞인 후 정중앙에 크게 나타나는 카드 보기 버튼 오버레이 */
+.reveal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(4, 7, 20, 0.68) 0%, rgba(4, 7, 20, 0.32) 65%, rgba(4, 7, 20, 0.12) 100%);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-overlay.show {
+  opacity: 1;
+  transform: scale(1);
+}
+.reveal-ready-note {
+  font-size: 15px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+.reveal-cards-btn {
+  min-width: min(300px, 82vw);
+  padding: 22px 52px;
+  border-radius: 999px;
+  border: 2px solid #fff5d6;
+  background: linear-gradient(135deg, #fff4d1 0%, var(--gold) 50%, var(--gold-soft) 100%);
+  color: var(--btn-ink);
+  font-family: inherit;
+  font-size: clamp(20px, 3vw, 25px);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow:
+    0 16px 46px rgba(231, 199, 122, 0.45),
+    0 0 0 8px rgba(231, 199, 122, 0.16);
+  animation: revealGlow 2.4s ease-in-out infinite;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.reveal-cards-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 22px 56px rgba(231, 199, 122, 0.62),
+    0 0 0 11px rgba(231, 199, 122, 0.24);
+}
+@keyframes revealGlow {
+  0%, 100% { box-shadow: 0 16px 46px rgba(231, 199, 122, 0.42), 0 0 0 7px rgba(231, 199, 122, 0.14); }
+  50% { box-shadow: 0 20px 58px rgba(231, 199, 122, 0.62), 0 0 0 12px rgba(231, 199, 122, 0.24); }
+}
+.replay-shuffle-link {
+  background: rgba(5, 8, 22, 0.55);
+  border: 1px solid rgba(231, 199, 122, 0.34);
+  border-radius: 999px;
+  padding: 8px 18px;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.replay-shuffle-link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* 하단 초슬림 진행선 */
+.cinema-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(231, 199, 122, 0.12);
+  z-index: 35;
+}
+.cinema-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-soft), #fff4d1);
+  transition: width 0.35s ease;
 }
 .tarot-table.stage-2 { cursor: grab; }
 .tarot-table.stage-2:active { cursor: grabbing; }
@@ -971,9 +1136,9 @@ body.modal-open {
   content: "";
   position: absolute;
   left: 50%;
-  top: 46%;
-  width: 240px;
-  height: 240px;
+  top: 50%;
+  width: 260px;
+  height: 260px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1px dashed rgba(231, 199, 122, 0.16);
@@ -982,10 +1147,10 @@ body.modal-open {
 .meditation-aura {
   position: absolute;
   left: 50%;
-  top: 45%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  width: 210px;
-  height: 210px;
+  width: 240px;
+  height: 240px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.5s;
@@ -1012,9 +1177,9 @@ body.modal-open {
 .clockwise-guide {
   position: absolute;
   left: 50%;
-  top: 45%;
-  width: min(440px, 88%);
-  height: 250px;
+  top: 50%;
+  width: min(520px, 88%);
+  height: 300px;
   transform: translate(-50%, -50%);
   color: var(--gold);
   opacity: 0;
@@ -1160,11 +1325,11 @@ body.modal-open {
 .ritual-card {
   position: absolute;
   left: 50%;
-  top: 45%;
-  width: 72px;
-  height: 116px;
-  margin-left: -36px;
-  margin-top: -58px;
+  top: 50%;
+  width: 82px;
+  height: 132px;
+  margin-left: -41px;
+  margin-top: -66px;
   border-radius: 7px;
   background:
     repeating-linear-gradient(45deg, rgba(231, 199, 122, 0.08) 0 2px, transparent 2px 9px),
@@ -1851,14 +2016,15 @@ body.modal-open {
     text-align: center;
   }
 
-  .tarot-table { height: 278px; }
+  .tarot-table.cinema-table { height: clamp(410px, 70dvh, 540px); }
   .ritual-card {
-    width: 56px;
-    height: 92px;
-    margin-left: -28px;
-    margin-top: -46px;
+    width: 62px;
+    height: 100px;
+    margin-left: -31px;
+    margin-top: -50px;
   }
-  .rc-star { font-size: 17px; }
+  .rc-star { font-size: 18px; }
+  .reveal-cards-btn { padding: 18px 36px; font-size: 19px; }
 
   .focus-overlay {
     top: 10px;

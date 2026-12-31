@@ -30,7 +30,7 @@
   <meta name="twitter:image" content="images/17-star.jpg" />
 
   <title>델피타로 ✦ 78장 정통 타로 리딩</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
   <script>
     window.APP_BRAND = {
       name: "델피타로",
@@ -224,30 +224,24 @@
   </section>
 
   <!-- =========================================================
-       SCENE 4 : 정통 5단계 타로 셔플 의식 (시각 벨벳 테이블)
+       SCENE 4 : 시네마 타로 셔플 영상 (설명 없이 시각 연출 + 집중 문구 + 중앙 카드 보기 버튼)
        ========================================================= -->
-  <section id="scene-ritual" class="scene scene-ritual" aria-label="5단계 타로 셔플 의식" aria-live="polite">
-    <div class="stage-inner wide">
+  <section id="scene-ritual" class="scene scene-ritual" aria-label="타로 카드 섞기" aria-live="polite">
+    <div class="stage-inner wide cinema-wrap">
       <div class="ritual-header-bar">
         <button id="ritual-back-btn" class="ghost-btn compact" type="button">← 이전 단계</button>
         <div class="ritual-echo-wrap">
           <span id="ritual-spread-badge" class="ritual-spread-badge"></span>
-          <span id="ritual-question-text" class="ritual-question-inline"></span>
+          <div class="mini-dir-switch" role="radiogroup" aria-label="점치는 대상">
+            <button type="button" id="mini-dir-solo" class="mini-dir-btn active" title="혼자 점칠 때: 오른쪽 당겨 세우기">혼자</button>
+            <button type="button" id="mini-dir-other" class="mini-dir-btn" title="상대방을 점칠 때: 왼쪽 잡고 세우기">상대방</button>
+          </div>
         </div>
-        <button id="skip-ritual-btn" class="skip-inline-btn" type="button">바로 펼치기 ⚡</button>
+        <button id="skip-ritual-btn" class="skip-inline-btn" type="button">바로 보기 ⚡</button>
       </div>
 
-      <!-- 5단계 진행 표시 -->
-      <ol id="ritual-stepper" class="ritual-stepper">
-        <li class="r-step active" data-step="1"><span class="r-num">1</span><span class="r-name">명상 · 안치</span></li>
-        <li class="r-step" data-step="2"><span class="r-num">2</span><span class="r-name">원형 셔플</span></li>
-        <li class="r-step" data-step="3"><span class="r-num">3</span><span class="r-name">가로로 모으기</span></li>
-        <li class="r-step" data-step="4"><span class="r-num">4</span><span class="r-name">2단 컷트</span></li>
-        <li class="r-step" data-step="5"><span class="r-num">5</span><span class="r-name">방향 결정</span></li>
-      </ol>
-
-      <!-- 시각적 벨벳 타로 테이블 -->
-      <div id="tarot-table" class="tarot-table stage-1" tabindex="0" aria-label="타로 셔플 테이블">
+      <!-- 풀사이즈 시네마 벨벳 테이블 -->
+      <div id="tarot-table" class="tarot-table cinema-table stage-1" tabindex="0" aria-label="타로 셔플 영상">
         <div class="table-cloth-ring" aria-hidden="true"></div>
 
         <div id="meditation-aura" class="meditation-aura" aria-hidden="true">
@@ -265,37 +259,31 @@
           <path d="M 285 135 A 105 76 0 0 1 75 135" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 6" marker-end="url(#cw-arrow)" />
         </svg>
 
-        <div id="cut-guide" class="cut-guide" aria-hidden="true">
-          <span class="cut-pile-tag left-pile">왼손으로 나눈 더미</span>
-          <span class="cut-pile-tag right-pile">기존 더미</span>
-        </div>
-
-        <!-- 카드가 섞이는 동안 표시되는 질문 집중 멘트 오버레이 -->
-        <div id="focus-overlay" class="focus-overlay hidden" aria-live="polite">
-          <span id="focus-mantra" class="focus-mantra">카드가 섞이는 동안 당신의 질문에 집중하세요</span>
-          <span id="focus-question-glow" class="focus-question-glow"></span>
-        </div>
-
+        <!-- 움직이는 28장의 카드 영상 레이어 -->
         <div id="ritual-deck-layer" class="ritual-deck-layer" aria-hidden="true"></div>
 
-        <div class="table-hud">
-          <div id="shuffle-meter-wrap" class="shuffle-meter-wrap hidden">
-            <span class="meter-label">염적 집중도 · 셔플</span>
-            <div class="meter-track"><div id="shuffle-meter-fill" class="meter-fill"></div></div>
-            <span id="shuffle-meter-pct" class="meter-pct">0%</span>
-          </div>
-          <div id="table-caption" class="table-caption">카드를 모두 뒤집어 테이블 중앙에 모았습니다</div>
+        <!-- 섞이는 장면 위로 떠오르는 질문 집중 안내 문구 -->
+        <div id="cinema-focus" class="cinema-focus">
+          <p id="cinema-focus-main" class="cinema-focus-main">카드가 섞이는 동안<br />당신의 질문에 온전히 집중하세요</p>
+          <p id="cinema-focus-question" class="cinema-focus-question"></p>
+          <p id="cinema-focus-sub" class="cinema-focus-sub">호흡을 가다듬고 마음속 질문에 마음을 모으세요…</p>
         </div>
-      </div>
 
-      <!-- 단계별 안내 및 조작 카드 -->
-      <div id="ritual-guide-card" class="ritual-guide-card">
-        <div class="rg-header">
-          <span id="rg-step-tag" class="rg-step-tag">제 1단계</span>
-          <h3 id="rg-title" class="rg-title"></h3>
+        <!-- 다 섞인 뒤 화면 정중앙에 크게 나타나는 카드 보기 버튼 -->
+        <div id="reveal-overlay" class="reveal-overlay hidden">
+          <p class="reveal-ready-note">당신을 위한 카드가 준비되었습니다</p>
+          <button id="reveal-cards-btn" class="reveal-cards-btn" type="button">
+            ✦ 카드 보기 ✦
+          </button>
+          <button id="replay-shuffle-btn" class="replay-shuffle-link" type="button">
+            ↻ 한 번 더 섞기
+          </button>
         </div>
-        <div id="rg-desc" class="rg-desc"></div>
-        <div id="rg-actions" class="rg-actions"></div>
+
+        <!-- 하단 초슬림 진행선 -->
+        <div class="cinema-progress-track" aria-hidden="true">
+          <div id="cinema-progress-bar" class="cinema-progress-bar"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -367,7 +355,7 @@
   </div>
 
   <script src="vendor/html2canvas.min.js"></script>
-  <script src="cards.js"></script>
-  <script src="app.js"></script>
+  <script src="cards.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
